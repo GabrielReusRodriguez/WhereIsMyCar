@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAparcamiento } from "./hooks/useAparcamiento";
+import { Marco } from "./components/Marco";
 import { SelectorTipo } from "./components/SelectorTipo";
 import { FormularioParking } from "./components/FormularioParking";
 import { FormularioCalle } from "./components/FormularioCalle";
@@ -18,55 +19,44 @@ export default function App() {
 
   const cerrarFormulario = () => setTipoSeleccionado(null);
 
+  const guardarYCerrar = (
+    datos: Parameters<typeof guardar>[0],
+    foto?: Blob,
+  ) => {
+    void guardar(datos, foto);
+    cerrarFormulario();
+  };
+
   return (
     <main className="app">
-      <header className="app__cabecera">
-        <img className="app__logo" src="/icon.svg" alt="" width="48" height="48" />
-        <h1 className="app__titulo">{t("app.titulo")}</h1>
-        <div className="idioma" role="group" aria-label={t("idioma.etiqueta")}>
-          {IDIOMAS.map((idioma) => (
-            <button
-              key={idioma}
-              type="button"
-              className={
-                i18n.language === idioma
-                  ? "idioma__boton idioma__boton--activo"
-                  : "idioma__boton"
-              }
-              aria-pressed={i18n.language === idioma}
-              onClick={() => cambiarIdioma(idioma)}
-            >
-              {t(`idioma.${idioma}`)}
-            </button>
-          ))}
-        </div>
-      </header>
-
-      {!cargado ? (
-        <p className="cargando" role="status">
-          {t("comun.cargando")}
-        </p>
-      ) : aparcamiento !== null ? (
-        <RegistroActivo aparcamiento={aparcamiento} onRecoger={recoger} />
-      ) : tipoSeleccionado === "parking" ? (
-        <FormularioParking
-          onGuardar={(datos, foto) => {
-            void guardar(datos, foto);
-            cerrarFormulario();
-          }}
-          onCancelar={cerrarFormulario}
-        />
-      ) : tipoSeleccionado === "calle" ? (
-        <FormularioCalle
-          onGuardar={(datos, foto) => {
-            void guardar(datos, foto);
-            cerrarFormulario();
-          }}
-          onCancelar={cerrarFormulario}
-        />
-      ) : (
-        <SelectorTipo onSeleccionar={setTipoSeleccionado} calleDisponible />
-      )}
+      <Marco
+        idioma={i18n.language === "ca" ? "ca" : "es"}
+        idiomas={IDIOMAS}
+        etiquetaIdioma={t("idioma.etiqueta")}
+        titulo={t("app.titulo")}
+        onCambiarIdioma={cambiarIdioma}
+        pie={t("inicio.privacidad")}
+      >
+        {!cargado ? (
+          <p className="cargando" role="status">
+            {t("comun.cargando")}
+          </p>
+        ) : aparcamiento !== null ? (
+          <RegistroActivo aparcamiento={aparcamiento} onRecoger={recoger} />
+        ) : tipoSeleccionado === "parking" ? (
+          <FormularioParking
+            onGuardar={guardarYCerrar}
+            onCancelar={cerrarFormulario}
+          />
+        ) : tipoSeleccionado === "calle" ? (
+          <FormularioCalle
+            onGuardar={guardarYCerrar}
+            onCancelar={cerrarFormulario}
+          />
+        ) : (
+          <SelectorTipo onSeleccionar={setTipoSeleccionado} calleDisponible />
+        )}
+      </Marco>
     </main>
   );
 }

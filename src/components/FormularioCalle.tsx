@@ -5,6 +5,7 @@ import { useUbicacionGps } from "../hooks/useUbicacionGps";
 import { CampoTexto } from "./CampoTexto";
 import { CampoUbicacionGps } from "./CampoUbicacionGps";
 import { FotoCoche, type FotoSeleccionada } from "./FotoCoche";
+import { Volver } from "./Volver";
 
 type Props = {
   onGuardar: (datos: NuevoAparcamiento, foto?: Blob) => void;
@@ -85,7 +86,14 @@ export function FormularioCalle({ onGuardar, onCancelar }: Props) {
 
   return (
     <form className="formulario" onSubmit={enviar} noValidate>
-      <h2 className="formulario__titulo">{t("calle.titulo")}</h2>
+      <div className="formulario__cabecera">
+        <Volver
+          onVolver={() => {
+            if (!guardando) onCancelar();
+          }}
+        />
+        <h2 className="formulario__titulo">{t("calle.titulo")}</h2>
+      </div>
 
       {conError && (
         <p className="error" role="alert">
@@ -99,30 +107,28 @@ export function FormularioCalle({ onGuardar, onCancelar }: Props) {
         </p>
       )}
 
-      <fieldset className="modo">
-        <legend className="modo__leyenda">{t("calle.modo")}</legend>
-        <div className="modo__opciones">
-          {MODOS.map((opcion) => (
-            <label key={opcion} className="modo__opcion">
-              <input
-                type="radio"
-                name="modo-calle"
-                value={opcion}
-                checked={modo === opcion}
-                onChange={() => {
-                  setModo(opcion);
-                  setConError(false);
-                }}
-                disabled={guardando}
-              />
-              <span>{t(`calle.modo_${opcion}`)}</span>
-            </label>
-          ))}
-        </div>
+      <fieldset className="grupo">
+        <legend className="grupo__leyenda">{t("calle.modo")}</legend>
+        {MODOS.map((opcion) => (
+          <label key={opcion} className="opcion">
+            <input
+              type="radio"
+              name="modo-calle"
+              value={opcion}
+              checked={modo === opcion}
+              onChange={() => {
+                setModo(opcion);
+                setConError(false);
+              }}
+              disabled={guardando}
+            />
+            <span>{t(`calle.modo_${opcion}`)}</span>
+          </label>
+        ))}
       </fieldset>
 
       {pideDireccion && (
-        <>
+        <div className="direccion">
           <CampoTexto
             id="calle-nombre"
             etiqueta={t("calle.calle")}
@@ -151,7 +157,7 @@ export function FormularioCalle({ onGuardar, onCancelar }: Props) {
             onChange={setCiudad}
             autoComplete="address-level2"
           />
-        </>
+        </div>
       )}
 
       {pideGps && (
@@ -163,10 +169,10 @@ export function FormularioCalle({ onGuardar, onCancelar }: Props) {
         />
       )}
 
-      <fieldset className="pago">
-        <legend className="pago__leyenda">{t("calle.pago")}</legend>
-        <div className="pago__opciones">
-          <label className="pago__opcion">
+      <fieldset className="grupo">
+        <legend className="grupo__leyenda">{t("calle.pago")}</legend>
+        <div className="segmento">
+          <label className="opcion">
             <input
               type="radio"
               name="pago"
@@ -175,7 +181,7 @@ export function FormularioCalle({ onGuardar, onCancelar }: Props) {
             />
             <span>{t("calle.pagoNo")}</span>
           </label>
-          <label className="pago__opcion">
+          <label className="opcion">
             <input
               type="radio"
               name="pago"

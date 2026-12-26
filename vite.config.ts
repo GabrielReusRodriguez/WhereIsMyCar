@@ -7,7 +7,17 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg"],
+      includeAssets: [
+        "icon.svg",
+        "favicon.svg",
+        "apple-touch-icon.png",
+        "icon-maskable.svg",
+        "icon-maskable-192.png",
+        "icon-maskable-512.png",
+        "favicon-16x16.png",
+        "favicon-32x32.png",
+        "favicon-48x48.png",
+      ],
       manifest: {
         name: "Where Is My Car",
         short_name: "Mi Coche",
@@ -21,21 +31,39 @@ export default defineConfig({
         scope: "/",
         icons: [
           {
-            src: "icon.svg",
-            sizes: "any",
-            type: "image/svg+xml",
+            src: "icon-maskable-192.png",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "maskable",
+          },
+          {
+            src: "icon-maskable-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
+          },
+          {
+            src: "icon-192.png",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any",
+          },
+          {
+            src: "icon-512.png",
+            sizes: "512x512",
+            type: "image/png",
             purpose: "any",
           },
           {
             src: "icon.svg",
             sizes: "any",
             type: "image/svg+xml",
-            purpose: "maskable",
+            purpose: "any",
           },
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
       },
     }),
   ],

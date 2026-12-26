@@ -12,7 +12,8 @@
     "descripcion": "Tria el tipus d'aparcament. Les dades es guarden només en aquest dispositiu.",
     "tipoParking": "Pàrquing",
     "tipoCalle": "Al carrer",
-    "calleProximamente": "Properament"
+    "calleProximamente": "Properament",
+    "privacidad": "Tot es guarda només en aquest dispositiu, sense comptes ni núvol."
   },
   "parking": {
     "titulo": "Aparcament en pàrquing",
@@ -27,7 +28,10 @@
     "ubicacion": "Ubicació del pàrquing",
     "ubicacionModo": "Com vols indicar la ubicació?",
     "ubicacionModo_direccion": "Adreça (carrer, número i ciutat)",
-    "ubicacionModo_gps": "Coordenades GPS"
+    "ubicacionModo_gps": "Coordenades GPS",
+    "ubicacionModoDetalle_direccion": "Escriu carrer, número i ciutat",
+    "ubicacionModoDetalle_gps": "Utilitza la teva ubicació actual",
+    "ubicacionResumen": "Ubicació (opcional)"
   },
   "calle": {
     "titulo": "Aparcament al carrer",

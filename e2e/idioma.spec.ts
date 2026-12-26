@@ -5,7 +5,7 @@ test("cambia a catalán y persiste tras recargar", async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  await page.getByRole("button", { name: "Català" }).click();
+  await page.getByRole("button", { name: "CA", exact: true }).click();
 
   await expect(
     page.getByRole("heading", { name: "On has aparcat?" }),
@@ -23,8 +23,8 @@ test("vuelve al castellano", async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  await page.getByRole("button", { name: "Català" }).click();
-  await page.getByRole("button", { name: "Castellano" }).click();
+  await page.getByRole("button", { name: "CA", exact: true }).click();
+  await page.getByRole("button", { name: "ES" }).click();
 
   await expect(
     page.getByRole("heading", { name: "¿Dónde has aparcado?" }),
@@ -59,7 +59,7 @@ test("lang=es abre la app en castellano aunque esté guardado catalán", async (
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  await page.getByRole("button", { name: "Català" }).click();
+  await page.getByRole("button", { name: "CA", exact: true }).click();
   await page.goto("/?lang=es");
 
   await expect(
@@ -75,7 +75,7 @@ test("cambiar de idioma actualiza el parámetro lang de la URL", async ({
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  await page.getByRole("button", { name: "Català" }).click();
+  await page.getByRole("button", { name: "CA", exact: true }).click();
 
   await expect(page).toHaveURL(/[?&]lang=ca\b/);
 });

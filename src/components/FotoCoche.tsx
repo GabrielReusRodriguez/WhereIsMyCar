@@ -38,12 +38,6 @@ export function FotoCoche({ foto, onCambio, deshabilitado = false }: Props) {
     <div className="foto">
       <span className="foto__leyenda">{t("foto.titulo")}</span>
 
-      {foto === null ? (
-        <p className="foto__ayuda">{t("foto.ayuda")}</p>
-      ) : (
-        <img className="foto__preview" src={foto.url} alt={t("foto.alt")} />
-      )}
-
       <input
         id={idInput}
         className="foto__input"
@@ -54,26 +48,56 @@ export function FotoCoche({ foto, onCambio, deshabilitado = false }: Props) {
         disabled={deshabilitado}
       />
 
-      <div className="foto__acciones">
+      {foto === null ? (
         <label
-          className="boton boton--secundario"
+          className="marco-foto"
           htmlFor={idInput}
           aria-disabled={deshabilitado}
         >
-          {foto === null ? t("foto.anadir") : t("foto.cambiar")}
+          <CameraIcon />
+          <span>{t("foto.ayuda")}</span>
         </label>
-
-        {foto !== null && (
-          <button
-            type="button"
-            className="boton boton--secundario"
-            onClick={quitar}
-            disabled={deshabilitado}
-          >
-            {t("foto.quitar")}
-          </button>
-        )}
-      </div>
+      ) : (
+        <>
+          <img className="foto__preview" src={foto.url} alt={t("foto.alt")} />
+          <div className="foto__acciones">
+            <label
+              className="boton boton--secundario"
+              htmlFor={idInput}
+              aria-disabled={deshabilitado}
+            >
+              {t("foto.cambiar")}
+            </label>
+            <button
+              type="button"
+              className="boton boton--fantasma"
+              onClick={quitar}
+              disabled={deshabilitado}
+            >
+              {t("foto.quitar")}
+            </button>
+          </div>
+        </>
+      )}
     </div>
+  );
+}
+
+function CameraIcon() {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1-1.8A1.6 1.6 0 0 1 9.6 3.4h4.8a1.6 1.6 0 0 1 1.5.8l1 1.8h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" />
+      <circle cx="12" cy="12.5" r="3.4" />
+    </svg>
   );
 }
