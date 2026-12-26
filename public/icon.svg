@@ -1,10 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Where Is My Car">
-  <rect width="512" height="512" rx="112" fill="#0f172a" />
-  <path d="M148 236 L196 164 H316 L364 236 Z" fill="#f8fafc" />
-  <rect x="88" y="228" width="336" height="116" rx="44" fill="#38bdf8" />
-  <rect x="196" y="186" width="120" height="50" rx="10" fill="#0f172a" opacity=".28" />
-  <circle cx="172" cy="356" r="38" fill="#f8fafc" />
-  <circle cx="340" cy="356" r="38" fill="#f8fafc" />
-  <circle cx="172" cy="356" r="15" fill="#0f172a" />
-  <circle cx="340" cy="356" r="15" fill="#0f172a" />
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#18212c"/>
+      <stop offset="100%" stop-color="#0b0f14"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#halo)"/>
+
+  <!-- chincheta de mapa: trazo hueso, interior asfalto -->
+  <path d="M171.9 323.8 A 108 108 0 1 1 340.1 323.8 L 256 428 Z"
+        fill="#0b0f14" stroke="#f2ede4" stroke-width="22"
+        stroke-linejoin="round" stroke-miterlimit="2"/>
+
+  <!-- coche visto de frente, simétrico, centrado en el hueco de la chincheta -->
+  <g transform="translate(256 248) scale(0.62) translate(-256 -252)">
+    <g fill="#f0b429">
+      <path d="M256 186 C 230 186 206 200 196 224 L 192 236 C 168 240 146 248 130 260 C 120 267 114 279 114 292 L 114 304 C 114 312 120 318 128 318 L 138 318 C 149 318 157 310 159 299 L 161 294 C 163 290 167 287 171 287 L 341 287 C 345 287 349 290 351 294 L 353 299 C 355 310 363 318 374 318 L 384 318 C 392 318 398 312 398 304 L 398 292 C 398 279 392 267 382 260 C 366 248 344 240 320 236 L 316 224 C 306 200 282 186 256 186 Z"/>
+      <rect x="166" y="312" width="34" height="22" rx="10" fill="#f0b429"/>
+      <rect x="312" y="312" width="34" height="22" rx="10" fill="#f0b429"/>
+      <path d="M256 204 C 234 204 216 218 208 236 L 205 242 C 202 247 205 251 209 251 L 303 251 C 307 251 310 247 307 242 L 304 236 C 296 218 278 204 256 204 Z" fill="#0b0f14"/>
+      <path d="M148 268 h 30 a 7 7 0 0 1 0 14 h -30 a 7 7 0 0 1 0 -14 Z" fill="#0b0f14"/>
+      <path d="M334 268 h 30 a 7 7 0 0 1 0 14 h -30 a 7 7 0 0 1 0 -14 Z" fill="#0b0f14"/>
+    </g>
+  </g>
 </svg>

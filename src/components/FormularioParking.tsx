@@ -8,6 +8,7 @@ import { useUbicacionGps } from "../hooks/useUbicacionGps";
 import { CampoTexto } from "./CampoTexto";
 import { CampoUbicacionGps } from "./CampoUbicacionGps";
 import { FotoCoche, type FotoSeleccionada } from "./FotoCoche";
+import { Volver } from "./Volver";
 
 type Props = {
   onGuardar: (datos: NuevoAparcamiento, foto?: Blob) => void;
@@ -15,8 +16,6 @@ type Props = {
 };
 
 type ModoUbicacion = "direccion" | "gps";
-
-const MODOS_UBICACION: readonly ModoUbicacion[] = ["direccion", "gps"];
 
 export function FormularioParking({ onGuardar, onCancelar }: Props) {
   const { t } = useTranslation();
@@ -108,14 +107,16 @@ export function FormularioParking({ onGuardar, onCancelar }: Props) {
     }
   };
 
-  const quitarUbicacion = () => {
-    setMostrarUbicacion(false);
-    setConError(false);
-  };
-
   return (
     <form className="formulario" onSubmit={enviar} noValidate>
-      <h2 className="formulario__titulo">{t("parking.titulo")}</h2>
+      <div className="formulario__cabecera">
+        <Volver
+          onVolver={() => {
+            if (!guardando) onCancelar();
+          }}
+        />
+        <h2 className="formulario__titulo">{t("parking.titulo")}</h2>
+      </div>
 
       {conError && (
         <p className="error" role="alert">
@@ -129,33 +130,34 @@ export function FormularioParking({ onGuardar, onCancelar }: Props) {
         </p>
       )}
 
-      <CampoTexto
-        id="parking-planta"
-        etiqueta={t("parking.planta")}
-        ayuda={t("parking.plantaAyuda")}
-        valor={planta}
-        onChange={setPlanta}
-        requerido
-        error={conError && planta.trim() === ""}
-      />
+      <div className="direccion">
+        <CampoTexto
+          id="parking-planta"
+          etiqueta={t("parking.planta")}
+          ayuda={t("parking.plantaAyuda")}
+          valor={planta}
+          onChange={setPlanta}
+          requerido
+          error={conError && planta.trim() === ""}
+        />
 
-      <CampoTexto
-        id="parking-zona"
-        etiqueta={t("parking.zona")}
-        ayuda={t("parking.zonaAyuda")}
-        valor={zona}
-        onChange={setZona}
-      />
+        <CampoTexto
+          id="parking-plaza"
+          etiqueta={t("parking.plaza")}
+          ayuda={t("parking.plazaAyuda")}
+          valor={plaza}
+          onChange={setPlaza}
+          requerido
+          error={conError && plaza.trim() === ""}
+        />
 
-      <CampoTexto
-        id="parking-plaza"
-        etiqueta={t("parking.plaza")}
-        ayuda={t("parking.plazaAyuda")}
-        valor={plaza}
-        onChange={setPlaza}
-        requerido
-        error={conError && plaza.trim() === ""}
-      />
+        <CampoTexto
+          id="parking-zona"
+          etiqueta={t("parking.zona")}
+          valor={zona}
+          onChange={setZona}
+        />
+      </div>
 
       {!mostrarUbicacion ? (
         <button
@@ -170,50 +172,68 @@ export function FormularioParking({ onGuardar, onCancelar }: Props) {
           {t("parking.anadirUbicacion")}
         </button>
       ) : (
-        <section
-          className="ubicacion-parking"
-          aria-label={t("parking.ubicacion")}
-        >
-          <div className="ubicacion-parking__cabecera">
-            <h3 className="ubicacion-parking__titulo">
-              {t("parking.ubicacion")}
-            </h3>
+        <section className="detalle" aria-label={t("parking.ubicacion")}>
+          <header className="detalle__cabecera">
+            <h3 className="detalle__titulo">{t("parking.ubicacion")}</h3>
             <button
               type="button"
               className="enlace enlace--boton"
-              onClick={quitarUbicacion}
+              onClick={() => {
+                setMostrarUbicacion(false);
+                setConError(false);
+              }}
               disabled={guardando}
             >
               {t("parking.quitarUbicacion")}
             </button>
-          </div>
+          </header>
 
-          <fieldset className="modo">
-            <legend className="modo__leyenda">
+          <fieldset className="grupo">
+            <legend className="grupo__leyenda">
               {t("parking.ubicacionModo")}
             </legend>
-            <div className="modo__opciones">
-              {MODOS_UBICACION.map((opcion) => (
-                <label key={opcion} className="modo__opcion">
-                  <input
-                    type="radio"
-                    name="modo-ubicacion-parking"
-                    value={opcion}
-                    checked={modoUbicacion === opcion}
-                    onChange={() => {
-                      setModoUbicacion(opcion);
-                      setConError(false);
-                    }}
-                    disabled={guardando}
-                  />
-                  <span>{t(`parking.ubicacionModo_${opcion}`)}</span>
-                </label>
-              ))}
-            </div>
+            <label className="opcion">
+              <input
+                type="radio"
+                name="modo-ubicacion-parking"
+                value="direccion"
+                checked={modoUbicacion === "direccion"}
+                onChange={() => {
+                  setModoUbicacion("direccion");
+                  setConError(false);
+                }}
+                disabled={guardando}
+              />
+              <span className="opcion__texto">
+                <span>{t("parking.ubicacionModo_direccion")}</span>
+                <span className="opcion__detalle">
+                  {t("parking.ubicacionModoDetalle_direccion")}
+                </span>
+              </span>
+            </label>
+            <label className="opcion">
+              <input
+                type="radio"
+                name="modo-ubicacion-parking"
+                value="gps"
+                checked={modoUbicacion === "gps"}
+                onChange={() => {
+                  setModoUbicacion("gps");
+                  setConError(false);
+                }}
+                disabled={guardando}
+              />
+              <span className="opcion__texto">
+                <span>{t("parking.ubicacionModo_gps")}</span>
+                <span className="opcion__detalle">
+                  {t("parking.ubicacionModoDetalle_gps")}
+                </span>
+              </span>
+            </label>
           </fieldset>
 
           {modoUbicacion === "direccion" ? (
-            <>
+            <div className="direccion">
               <CampoTexto
                 id="parking-calle"
                 etiqueta={t("calle.calle")}
@@ -242,7 +262,7 @@ export function FormularioParking({ onGuardar, onCancelar }: Props) {
                 onChange={setCiudad}
                 autoComplete="address-level2"
               />
-            </>
+            </div>
           ) : (
             <CampoUbicacionGps
               ubicacion={ubicacion}

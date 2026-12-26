@@ -12,7 +12,8 @@
     "descripcion": "Elige el tipo de aparcamiento. Los datos se guardan solo en este dispositivo.",
     "tipoParking": "Parking",
     "tipoCalle": "En la calle",
-    "calleProximamente": "Próximamente"
+    "calleProximamente": "Próximamente",
+    "privacidad": "Todo se guarda solo en este dispositivo, sin cuentas ni nube."
   },
   "parking": {
     "titulo": "Aparcamiento en parking",
@@ -27,7 +28,10 @@
     "ubicacion": "Ubicación del parking",
     "ubicacionModo": "¿Cómo quieres indicar la ubicación?",
     "ubicacionModo_direccion": "Dirección (calle, número y ciudad)",
-    "ubicacionModo_gps": "Coordenadas GPS"
+    "ubicacionModo_gps": "Coordenadas GPS",
+    "ubicacionModoDetalle_direccion": "Escribe calle, número y ciudad",
+    "ubicacionModoDetalle_gps": "Usa tu ubicación actual",
+    "ubicacionResumen": "Ubicación (opcional)"
   },
   "calle": {
     "titulo": "Aparcamiento en la calle",

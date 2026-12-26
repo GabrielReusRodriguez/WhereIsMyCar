@@ -44,7 +44,11 @@ export function DialogoConfirmacion({
       <h2 className="dialogo__titulo">{titulo}</h2>
       <p className="dialogo__texto">{texto}</p>
       <div className="acciones">
-        <button type="button" className="boton boton--peligro" onClick={onConfirmar}>
+        <button
+          type="button"
+          className="boton boton--peligro"
+          onClick={onConfirmar}
+        >
           {etiquetaConfirmar}
         </button>
         <button

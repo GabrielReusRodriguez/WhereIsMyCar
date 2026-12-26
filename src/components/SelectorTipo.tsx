@@ -26,6 +26,7 @@ export function SelectorTipo({ onSeleccionar, calleDisponible }: Props) {
             P
           </span>
           <span>{t("inicio.tipoParking")}</span>
+          <Chevron />
         </button>
 
         <button
@@ -41,8 +42,28 @@ export function SelectorTipo({ onSeleccionar, calleDisponible }: Props) {
           {!calleDisponible && (
             <span className="selector__nota">{t("inicio.calleProximamente")}</span>
           )}
+          <Chevron />
         </button>
       </div>
     </section>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg
+      className="selector__chevron"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 6l6 6-6 6" />
+    </svg>
   );
 }
