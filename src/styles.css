@@ -301,6 +301,74 @@ button:disabled {
   letter-spacing: 0.01em;
 }
 
+/* ---------- Instalar la app --------------------------------------------- */
+
+.instalar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(16px, 4vh, 28px);
+  padding: 14px 16px;
+  border: 1px solid rgb(240 180 41 / 0.35);
+  border-radius: var(--radio-m);
+  background: rgb(240 180 41 / 0.07);
+}
+
+.instalar__texto {
+  flex: 1;
+  min-width: 200px;
+}
+
+.instalar__titulo {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.instalar__descripcion {
+  margin: 2px 0 0;
+  color: var(--tm-hueso-tenue);
+  font-size: 0.82rem;
+}
+
+.instalar__pasos {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--tm-hueso-tenue);
+  font-size: 0.82rem;
+}
+
+.instalar__pasos li + li {
+  margin-top: 3px;
+}
+
+.instalar__nota {
+  color: var(--tm-hueso-tenue);
+  font-size: 0.82rem;
+}
+
+.instalar__acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.instalar__boton {
+  min-height: var(--toque);
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+/* Salvaguarda: en escritorio nunca se ve aunque la detección falle */
+@media (hover: hover) and (pointer: fine) {
+  .instalar {
+    display: none;
+  }
+}
+
 /* ---------- Pie de privacidad ------------------------------------------- */
 
 .pie {

@@ -14,13 +14,15 @@ La hora se guarda automáticamente. Mientras el coche está aparcado, la aplicac
 
 ## Privacidad y almacenamiento
 
-Los aparcamientos, los eventos de recogida y las fotos se guardan en el navegador del dispositivo mediante IndexedDB. La preferencia de idioma se guarda en localStorage. No hay cuenta, backend ni sincronización entre dispositivos; borrar los datos del navegador puede eliminar los datos guardados.
+Los aparcamientos, los eventos de recogida y las fotos se guardan en el navegador del dispositivo mediante IndexedDB. La preferencia de idioma y el descarte del banner de instalación se guardan en localStorage. No hay cuenta, backend ni sincronización entre dispositivos; borrar los datos del navegador puede eliminar los datos guardados.
 
 La aplicación no envía datos del usuario a servicios externos. La única salida prevista es el enlace a Google Maps, que se abre externamente solo cuando el usuario lo solicita.
 
 ## Idiomas y uso sin conexión
 
 La interfaz está disponible en castellano y catalán. Puedes cambiar el idioma con el selector de la aplicación o forzarlo mediante `?lang=es` o `?lang=ca`; la selección se recuerda en el dispositivo.
+
+La PWA puede instalarse en dispositivos compatibles: la propia aplicación lo sugiere con un banner («Instalar», o una guía manual si el navegador no ofrece el aviso nativo); si eliges «Ahora no», no vuelve a mostrarse.
 
 La PWA puede instalarse en dispositivos compatibles y, una vez cargada, está preparada para funcionar sin conexión. La geolocalización del navegador requiere un contexto seguro (HTTPS o `localhost`).
 
@@ -57,7 +59,7 @@ Los tests end-to-end se ejecutan en el servicio Docker `e2e`, que incluye los na
 
 - React 19 y TypeScript
 - Vite y `vite-plugin-pwa`
-- IndexedDB para aparcamientos y fotos; localStorage para la preferencia de idioma
+- IndexedDB para aparcamientos y fotos; localStorage para la preferencia de idioma y el descarte del banner de instalación
 - `react-i18next` para castellano y catalán
 - Vitest y Playwright para pruebas
 - Cloudflare Workers Static Assets para el despliegue
