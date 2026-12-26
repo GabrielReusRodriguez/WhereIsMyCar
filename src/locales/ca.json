@@ -60,6 +60,16 @@
     "quitar": "Treu la foto",
     "alt": "Foto del cotxe aparcat"
   },
+  "instalar": {
+    "titulo": "Instal·la l'app",
+    "descripcion": "Afegeix Where Is My Car a la teva pantalla d'inici.",
+    "boton": "Instal·la",
+    "ahoraNo": "Ara no",
+    "sinPrompt": "Afegeix-la manualment:",
+    "paso1": "Pulsa Comparteix al menú del navegador",
+    "paso2": "Tria «Afegeix a pantalla d'inici»",
+    "paso3": "Confirma «Afegeix»"
+  },
   "comun": {
     "guardar": "Guarda l'aparcament",
     "guardando": "Desant…",

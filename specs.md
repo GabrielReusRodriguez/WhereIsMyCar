@@ -79,6 +79,14 @@ Un aparcamiento en la calle se puede registrar en **tres modos** de entrada, ele
 - El registro sobrevive a recargas y reinicios del navegador.
 - La app funciona sin conexión una vez cargada (PWA con service worker).
 
+### RF-09 — Instalación de la PWA
+
+- Mientras la app no esté instalada, se muestra un banner persistente con el título, una descripción y el botón "Instalar".
+- Si el navegador dispara el evento `beforeinstallprompt`, el botón lanza el prompt de instalación nativo.
+- Si no (p. ej. iOS Safari), el botón se sustituye por una guía manual en tres pasos («Compartir» → «Añadir a pantalla de inicio» → «Añadir»).
+- La opción "Ahora no" oculta el banner; el descarte se persiste en `localStorage` bajo `whereismycar.instalar-descartado` y el banner no vuelve a mostrarse.
+- En escritorio el banner no se muestra; el texto está traducido en `es` y `ca`.
+
 ## 3. Modelo de datos
 
 Los registros viven en **IndexedDB** (base `whereismycar`, versión 2) y son **inmutables**: solo se añaden, nunca se actualizan ni se borran.
@@ -140,7 +148,12 @@ La unión discriminada por `modo` garantiza en tiempo de compilación que un apa
 
 Al arrancar, `migrarDesdeLocalStorage()` lee la clave antigua `whereismycar.aparcamiento` de `localStorage` (registro mutable con `id: "activo"` y `lat`/`lng` planos), la importa como primer registro inmutable (calle → modo `completo`), mueve el Blob de la clave `"activo"` al nuevo `id` y elimina la clave antigua. Es idempotente y tolera datos corruptos.
 
-La preferencia de idioma se guarda en `localStorage` bajo `whereismycar.idioma`. El parámetro de URL `lang` (`es` o `ca`) tiene prioridad sobre ese valor y, si es válido, se persiste al cargar.
+La preferencia de idioma se guarda en `localStorage` bajo `whereismycar.idioma`. El parámetro de URL `lang` (`es` o `ca`) tiene prioridad sobre ese valor y, si es válido, se persiste al cargar. El descarte del banner de instalación se guarda en `localStorage` bajo `whereismycar.instalar-descartado`.
+
+### Pruebas
+
+- **Unitarias (Vitest)**: ~77 tests de componentes, hooks, `i18n`, `storage` y `utils`, con `fake-indexeddb` y Testing Library.
+- **E2E (Playwright)**: 18 tests en `e2e/` — aparcamiento (12: guardar, persistir, recoger, tiempo en vivo, validaciones, ubicaciones, enlace a Maps), idioma (5: cambio persistente, `?lang=`, atributo `lang`) y PWA offline (1). Se ejecutan con el dispositivo Pixel 7 contra el servidor de preview en `http://localhost:4173`.
 
 ## 4. Flujos de uso
 
@@ -232,6 +245,7 @@ La preferencia de idioma se guarda en `localStorage` bajo `whereismycar.idioma`.
 | `feat/foto-coche` | Captura, preview, reemplazo y borrado de foto en IndexedDB. |
 | `feat/vista-activo` | Vista del aparcamiento activo y acción "He recogido el coche". |
 | `feat/estilos-mobile` | Pulido mobile-first, tema, accesibilidad y traducciones completas. |
+| `feat/nueva-ui` | Nueva interfaz gráfica, botones de idioma ES/CA, nuevos iconos y banner de instalación de la PWA. |
 | `feat/deploy-cloudflare` | `wrangler.jsonc`, `_headers`, verificación de PWA y despliegue en Workers. |
 
 ## 8. Definition of Done

@@ -7,6 +7,7 @@ import { FormularioParking } from "./components/FormularioParking";
 import { FormularioCalle } from "./components/FormularioCalle";
 import { RegistroActivo } from "./components/RegistroActivo";
 import { cambiarIdioma, type Idioma } from "./i18n";
+import { InstalarApp } from "./components/InstalarApp";
 import type { TipoAparcamiento } from "./types/aparcamiento";
 
 const IDIOMAS: readonly Idioma[] = ["es", "ca"];
@@ -37,6 +38,7 @@ export default function App() {
         onCambiarIdioma={cambiarIdioma}
         pie={t("inicio.privacidad")}
       >
+        <InstalarApp />
         {!cargado ? (
           <p className="cargando" role="status">
             {t("comun.cargando")}

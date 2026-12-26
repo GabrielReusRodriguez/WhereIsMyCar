@@ -60,6 +60,16 @@
     "quitar": "Quitar foto",
     "alt": "Foto del coche aparcado"
   },
+  "instalar": {
+    "titulo": "Instala la app",
+    "descripcion": "Añade Where Is My Car a tu pantalla de inicio.",
+    "boton": "Instalar",
+    "ahoraNo": "Ahora no",
+    "sinPrompt": "Añádela manualmente:",
+    "paso1": "Pulsa Compartir en el menú del navegador",
+    "paso2": "Elige «Añadir a pantalla de inicio»",
+    "paso3": "Confirma «Añadir»"
+  },
   "comun": {
     "guardar": "Guardar aparcamiento",
     "guardando": "Guardando…",
